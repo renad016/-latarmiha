@@ -1,0 +1,9 @@
+@media(max-width:900px){
+.nav-links{display:none}.topbar{padding:0 18px}.user-area{margin-right:auto}.hero{padding:30px}.hero-art{font-size:80px;margin-left:0}
+.product-grid,.recipe-grid,.challenge-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+.page{padding:20px 14px 50px}.topbar{height:64px}.user-area span{display:none}.hero{border-radius:20px;padding:24px}.hero h1{font-size:28px}.hero-art{display:none}
+.stats-grid{grid-template-columns:1fr}.product-grid,.recipe-grid,.challenge-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-actions{grid-column:auto}
+.section-head{align-items:flex-start;gap:12px}.section-head .btn{padding:9px 11px}.inline-form{flex-direction:column}
+}

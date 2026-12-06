@@ -1,59 +1,44 @@
 <?php
+require_once "config/database.php";
 session_start();
+$error = "";
+$success = isset($_GET["registered"]);
 
-if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    header("Location: login.html");
-    exit();
-}
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $email = trim($_POST["email"] ?? "");
+    $password = $_POST["password"] ?? "";
 
-require_once "db.php";
-
-$email = strtolower(trim($_POST["email"] ?? ""));
-$password = $_POST["password"] ?? "";
-
-if ($email === "" || $password === "") {
-    echo "<script>
-        alert('يرجى إدخال البريد الإلكتروني وكلمة المرور');
-        window.location.href = 'login.html';
-    </script>";
-    exit();
-}
-
-try {
-    $stmt = $pdo->prepare(
-        "SELECT user_id, name, email, password
-         FROM `user`
-         WHERE email = ?
-         LIMIT 1"
-    );
-
+    $stmt = $pdo->prepare("SELECT * FROM users WHERE email = ?");
     $stmt->execute([$email]);
-
-    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+    $user = $stmt->fetch();
 
     if ($user && password_verify($password, $user["password"])) {
-
-        session_regenerate_id(true);
-
-        $_SESSION["user_id"] = $user["user_id"];
+        $_SESSION["user_id"] = $user["id"];
         $_SESSION["user_name"] = $user["name"];
-        $_SESSION["user_email"] = $user["email"];
-
-        echo "<script>
-            alert('تم تسجيل الدخول بنجاح 💚');
-            window.location.href = 'account.php';
-        </script>";
-        exit();
+        header("Location: dashboard.php");
+        exit;
     }
-
-    echo "<script>
-        alert('البريد الإلكتروني أو كلمة المرور غير صحيحة');
-        window.location.href = 'login.html';
-    </script>";
-    exit();
-
-} catch (PDOException $e) {
-    http_response_code(500);
-    exit("حدث خطأ أثناء تسجيل الدخول.");
+    $error = "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
 }
 ?>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>تسجيل الدخول | لا ترميها</title><link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="auth-body">
+<div class="auth-card">
+    <div class="auth-logo">♻</div>
+    <h1>لا ترميها</h1>
+    <p class="muted">أهلًا بعودتك 🌿</p>
+    <?php if ($success): ?><div class="alert success">تم إنشاء الحساب، سجلي الدخول الآن.</div><?php endif; ?>
+    <?php if ($error): ?><div class="alert danger"><?= htmlspecialchars($error) ?></div><?php endif; ?>
+    <form method="post">
+        <label>البريد الإلكتروني</label><input type="email" name="email" required>
+        <label>كلمة المرور</label><input type="password" name="password" required>
+        <button class="btn primary full" type="submit">دخول</button>
+    </form>
+    <p class="center">ما عندك حساب؟ <a href="register.php">إنشاء حساب</a></p>
+</div>
+</body></html>

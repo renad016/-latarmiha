@@ -1,100 +1,49 @@
 <?php
-header("Content-Type: application/json; charset=utf-8");
+require_once "config/database.php";
+session_start();
+$error = "";
 
-require_once "db.php";
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $name = trim($_POST["name"] ?? "");
+    $email = trim($_POST["email"] ?? "");
+    $password = $_POST["password"] ?? "";
 
-if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    http_response_code(405);
-    echo json_encode([
-        "success" => false,
-        "message" => "طريقة الطلب غير مسموحة."
-    ], JSON_UNESCAPED_UNICODE);
-    exit;
-}
+    if ($name === "" || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 6) {
+        $error = "تأكدي من الاسم والبريد وكلمة المرور (6 أحرف على الأقل).";
+    } else {
+        $check = $pdo->prepare("SELECT id FROM users WHERE email = ?");
+        $check->execute([$email]);
 
-$name = trim($_POST["name"] ?? "");
-$email = strtolower(trim($_POST["email"] ?? ""));
-$password = $_POST["password"] ?? "";
-$confirmPassword = $_POST["confirmPassword"] ?? "";
-
-if ($name === "" || $email === "" || $password === "") {
-    http_response_code(400);
-    echo json_encode([
-        "success" => false,
-        "message" => "يرجى تعبئة جميع الحقول."
-    ], JSON_UNESCAPED_UNICODE);
-    exit;
-}
-
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    http_response_code(400);
-    echo json_encode([
-        "success" => false,
-        "message" => "البريد الإلكتروني غير صحيح."
-    ], JSON_UNESCAPED_UNICODE);
-    exit;
-}
-
-if (strlen($password) < 6) {
-    http_response_code(400);
-    echo json_encode([
-        "success" => false,
-        "message" => "كلمة المرور يجب أن تكون 6 أحرف على الأقل."
-    ], JSON_UNESCAPED_UNICODE);
-    exit;
-}
-
-if ($password !== $confirmPassword) {
-    http_response_code(400);
-    echo json_encode([
-        "success" => false,
-        "message" => "كلمتا المرور غير متطابقتين."
-    ], JSON_UNESCAPED_UNICODE);
-    exit;
-}
-
-try {
-    $check = $pdo->prepare(
-        "SELECT user_id FROM `User` WHERE email = ?"
-    );
-    $check->execute([$email]);
-
-    if ($check->fetch()) {
-        http_response_code(409);
-        echo json_encode([
-            "success" => false,
-            "message" => "هذا البريد الإلكتروني مسجل من قبل."
-        ], JSON_UNESCAPED_UNICODE);
-        exit;
+        if ($check->fetch()) {
+            $error = "البريد الإلكتروني مستخدم مسبقًا.";
+        } else {
+            $hash = password_hash($password, PASSWORD_DEFAULT);
+            $stmt = $pdo->prepare("INSERT INTO users (name,email,password) VALUES (?,?,?)");
+            $stmt->execute([$name, $email, $hash]);
+            header("Location: login.php?registered=1");
+            exit;
+        }
     }
-
-    $hashedPassword = password_hash(
-        $password,
-        PASSWORD_DEFAULT
-    );
-
-    $sql = "INSERT INTO `User`
-            (name, email, password, household_id)
-            VALUES (?, ?, ?, NULL)";
-
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([
-        $name,
-        $email,
-        $hashedPassword
-    ]);
-
-    echo json_encode([
-        "success" => true,
-        "message" => "تم إنشاء الحساب بنجاح."
-    ], JSON_UNESCAPED_UNICODE);
-
-} catch (PDOException $e) {
-    http_response_code(500);
-
-    echo json_encode([
-        "success" => false,
-        "message" => "تعذر إنشاء الحساب، حاولي مرة أخرى."
-    ], JSON_UNESCAPED_UNICODE);
 }
 ?>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>إنشاء حساب | لا ترميها</title><link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="auth-body">
+<div class="auth-card">
+    <div class="auth-logo">♻</div>
+    <h1>لا ترميها</h1>
+    <p class="muted">ابدئي بتقليل هدر الطعام بطريقة أسهل.</p>
+    <?php if ($error): ?><div class="alert danger"><?= htmlspecialchars($error) ?></div><?php endif; ?>
+    <form method="post">
+        <label>الاسم</label><input type="text" name="name" required>
+        <label>البريد الإلكتروني</label><input type="email" name="email" required>
+        <label>كلمة المرور</label><input type="password" name="password" minlength="6" required>
+        <button class="btn primary full" type="submit">إنشاء الحساب</button>
+    </form>
+    <p class="center">لديك حساب؟ <a href="login.php">تسجيل الدخول</a></p>
+</div>
+</body></html>
