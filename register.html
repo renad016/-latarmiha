@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>إنشاء حساب | لا ترميها</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        .auth-page {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            flex-direction: column;
+
+            background:
+
+                radial-gradient(circle at 10% 15%, #e8eddf 0, transparent 30%),
+
+                var(--cream);
+
+        }
+
+        .auth-header {
+
+            padding: 22px 7%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 15px;
+
+            border-bottom: 1px solid var(--border);
+
+            background: rgba(248, 247, 241, 0.85);
+
+        }
+
+        .auth-brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+        }
+
+        .auth-logo {
+
+            width: 48px;
+
+            height: 48px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 16px;
+
+            background: var(--green-dark);
+
+            color: white;
+
+            font-size: 27px;
+
+        }
+
+        .auth-brand strong,
+
+        .auth-brand small {
+
+            display: block;
+
+        }
+
+        .auth-brand strong {
+
+            font-size: 21px;
+
+        }
+
+        .auth-brand small {
+
+            color: var(--muted);
+
+            font-size: 11px;
+
+        }
+
+        .auth-home {
+
+            color: var(--green-dark);
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+        }
+
+        .auth-layout {
+
+            flex: 1;
+
+            display: grid;
+
+            grid-template-columns: 1fr 0.9fr;
+
+            align-items: center;
+
+            gap: 55px;
+
+            width: 100%;
+
+            max-width: 1120px;
+
+            margin: 0 auto;
+
+            padding: 55px 35px;
+
+        }
+
+        .auth-intro {
+
+            padding: 20px;
+
+        }
+
+        .auth-kicker {
+
+            display: inline-block;
+
+            padding: 7px 15px;
+
+            margin-bottom: 22px;
+
+            border-radius: 30px;
+
+            background: var(--green-light);
+
+            color: var(--green);
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+        }
+
+        .auth-intro h1 {
+
+            font-size: clamp(32px, 4vw, 48px);
+
+            line-height: 1.6;
+
+            color: var(--text);
+
+        }
+
+        .auth-intro h1 span {
+
+            color: var(--green);
+
+        }
+
+        .auth-intro p {
+
+            margin-top: 17px;
+
+            max-width: 420px;
+
+            color: var(--muted);
+
+            font-size: 14px;
+
+            line-height: 2.2;
+
+        }
+
+        .auth-decoration {
+
+            margin-top: 28px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            color: var(--green);
+
+            font-size: 13px;
+
+        }
+
+        .auth-decoration span:first-child {
+
+            font-size: 27px;
+
+        }
+
+        .auth-card {
+
+            width: 100%;
+
+            max-width: 460px;
+
+            padding: 35px;
+
+            background: white;
+
+            border: 1px solid var(--border);
+
+            border-radius: 22px;
+
+            box-shadow: 0 22px 65px rgba(48, 72, 50, 0.10);
+
+        }
+
+        .auth-card-icon {
+
+            width: 55px;
+
+            height: 55px;
+
+            display: grid;
+
+            place-items: center;
+
+            margin-bottom: 17px;
+
+            border-radius: 17px;
+
+            background: var(--green-light);
+
+            font-size: 27px;
+
+        }
+
+        .auth-card h2 {
+
+            font-size: 26px;
+
+            color: var(--green-dark);
+
+        }
+
+        .auth-subtitle {
+
+            margin: 7px 0 20px;
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+        }
+
+        .auth-form {
+
+            display: flex;
+
+            flex-direction: column;
+
+        }
+
+        .auth-form label {
+
+            margin: 11px 0 6px;
+
+            color: var(--text);
+
+            font-size: 13px;
+            font-weight: 600;
+
+        }
+
+        .auth-form input {
+
+            width: 100%;
+
+            min-height: 46px;
+
+            padding: 10px 14px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 10px;
+
+            outline: none;
+
+            background: #fcfcf9;
+
+            color: var(--text);
+
+            transition: border-color 0.2s, box-shadow 0.2s;
+
+        }
+
+        .auth-form input:focus {
+
+            border-color: var(--green);
+
+            box-shadow: 0 0 0 3px rgba(82, 107, 67, 0.10);
+
+        }
+
+        .auth-form input::placeholder {
+
+            color: #a2a69b;
+
+            font-size: 12px;
+
+        }
+
+        .auth-submit {
+
+            width: 100%;
+
+            min-height: 49px;
+
+            margin-top: 23px;
+
+            border: 0;
+
+            border-radius: 10px;
+
+            background: var(--green-dark);
+
+            color: white;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: background 0.2s, transform 0.2s;
+
+        }
+
+        .auth-submit:hover {
+
+            background: var(--green);
+
+            transform: translateY(-2px);
+
+        }
+
+        .auth-message {
+
+            margin-top: 12px;
+
+            color: #a33b32;
+
+            font-size: 13px;
+
+        }
+
+        .auth-switch {
+
+            margin-top: 20px;
+
+            text-align: center;
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+        }
+
+        .auth-switch a {
+
+            color: var(--green);
+
+            font-weight: 700;
+
+        }
+
+        .auth-footer {
+
+            padding: 20px;
+
+            text-align: center;
+
+            color: var(--muted);
+
+            font-size: 11px;
+
+            border-top: 1px solid var(--border);
+
+        }
+
+        @media (max-width: 760px) {
+
+            .auth-header {
+
+                padding: 16px 5%;
+
+            }
+
+            .auth-layout {
+
+                grid-template-columns: 1fr;
+
+                gap: 25px;
+
+                padding: 32px 6%;
+
+            }
+
+            .auth-intro {
+
+                padding: 5px;
+
+                text-align: center;
+
+            }
+
+            .auth-intro h1 {
+
+                font-size: 31px;
+
+            }
+
+            .auth-intro p {
+
+                margin-inline: auto;
+
+            }
+
+            .auth-decoration {
+
+                justify-content: center;
+
+            }
+
+            .auth-card {
+
+                margin: 0 auto;
+
+                padding: 28px 22px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="auth-page">
+
+    <header class="auth-header">
+
+        <a href="index.html" class="auth-brand">
+
+            <span class="auth-logo" aria-hidden="true">🌿</span>
+
+            <span>
+
+                <strong>لا ترميها</strong>
+
+                <small>نحفظ النعمة ونصنع أثرًا</small>
+
+            </span>
+
+        </a>
+
+        <a href="index.html" class="auth-home">العودة للرئيسية ←</a>
+
+    </header>
+
+    <main class="auth-layout">
+
+        <section class="auth-intro">
+
+            <span class="auth-kicker">خطوتك الأولى نحو أثر أجمل</span>
+
+            <h1>
+
+                انضمي إلينا،<br>
+
+                <span>فالنعمة تستحق أن نحافظ عليها.</span>
+
+            </h1>
+
+            <p>
+
+                أنشئي حسابك وابدئي رحلة تنظيم الطعام،
+
+                وتقليل الهدر، والاستفادة من كل نعمة بطريقة أذكى.
+
+            </p>
+
+            <div class="auth-decoration">
+
+                <span>✧</span>
+
+                <span>كل خطوة صغيرة تصنع فرقًا كبيرًا</span>
+
+            </div>
+
+        </section>
+
+        <section class="auth-card">
+
+            <div class="auth-card-icon" aria-hidden="true">🌱</div>
+
+            <h2>إنشاء حساب جديد</h2>
+
+            <p class="auth-subtitle">يسعدنا انضمامك إلى لا ترميها</p>
+
+            <form id="registerForm" class="auth-form">
+
+                <label for="name">الاسم الكامل</label>
+
+                <input
+
+                    type="text"
+
+                    id="name"
+
+                    name="name"
+
+                    placeholder="اكتبي اسمك"
+
+                    autocomplete="name"
+                    required
+
+                >
+
+                <label for="email">البريد الإلكتروني</label>
+
+                <input
+
+                    type="email"
+
+                    id="email"
+
+                    name="email"
+
+                    placeholder="example@email.com"
+
+                    autocomplete="email"
+
+                    required
+
+                >
+
+                <label for="password">كلمة المرور</label>
+
+                <input
+
+                    type="password"
+
+                    id="password"
+
+                    name="password"
+
+                    placeholder="اختاري كلمة مرور من 6 أحرف على الأقل"
+
+                    minlength="6"
+
+                    autocomplete="new-password"
+
+                    required
+
+                >
+
+                <label for="confirmPassword">تأكيد كلمة المرور</label>
+
+                <input
+
+                    type="password"
+
+                    id="confirmPassword"
+
+                    name="confirmPassword"
+
+                    placeholder="أعيدي كتابة كلمة المرور"
+
+                    minlength="6"
+
+                    autocomplete="new-password"
+
+                    required
+
+                >
+
+                <button class="auth-submit" type="submit">
+
+                    إنشاء الحساب ←
+
+                </button>
+
+                <p id="message" class="auth-message" role="status"></p>
+
+            </form>
+
+            <p class="auth-switch">
+
+                عندك حساب بالفعل؟
+
+                <a href="login.html">سجلي دخولك</a>
+
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer class="auth-footer">
+
+        لا ترميها © نحفظ النعمة ونصنع أثرًا 🌿
+
+    </footer>
+
+</div>
+
+<script>
+const registerForm = document.getElementById("registerForm");
+const message = document.getElementById("message");
+
+registerForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const submitBtn = registerForm.querySelector('button[type="submit"]');
+
+    message.textContent = "";
+
+    if (password !== confirmPassword) {
+        message.textContent = "كلمتا المرور غير متطابقتين.";
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("name", name);
+    formData.append("email", email);
+    formData.append("password", password);
+    formData.append("confirmPassword", confirmPassword);
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "جاري إنشاء الحساب...";
+
+    try {
+        const response = await fetch("register.php", {
+            method: "POST",
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            alert("تم إنشاء الحساب بنجاح 💚");
+            window.location.href = "login.html";
+        } else {
+            message.textContent = result.message;
+        }
+
+    } catch (error) {
+        message.textContent = "حدث خطأ في الاتصال بالخادم.";
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "إنشاء الحساب ←";
+    }
+});
+</script>
+
+</body>
+
+</html>

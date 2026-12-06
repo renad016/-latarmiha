@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تسجيل الدخول | لا ترميها</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        .auth-page {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            flex-direction: column;
+
+            background:
+
+                radial-gradient(circle at 10% 15%, #e8eddf 0, transparent 30%),
+
+                var(--cream);
+
+        }
+
+        .auth-header {
+
+            padding: 22px 7%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 15px;
+
+            border-bottom: 1px solid var(--border);
+
+            background: rgba(248, 247, 241, 0.85);
+
+        }
+
+        .auth-brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+        }
+
+        .auth-logo {
+
+            width: 48px;
+
+            height: 48px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 16px;
+
+            background: var(--green-dark);
+
+            color: white;
+
+            font-size: 27px;
+
+        }
+
+        .auth-brand strong,
+
+        .auth-brand small {
+
+            display: block;
+
+        }
+
+        .auth-brand strong {
+
+            font-size: 21px;
+
+        }
+
+        .auth-brand small {
+
+            color: var(--muted);
+
+            font-size: 11px;
+
+        }
+
+        .auth-home {
+
+            color: var(--green-dark);
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+        }
+
+        .auth-layout {
+
+            flex: 1;
+
+            display: grid;
+
+            grid-template-columns: 1fr 0.85fr;
+
+            align-items: center;
+
+            gap: 65px;
+
+            width: 100%;
+
+            max-width: 1120px;
+
+            margin: 0 auto;
+
+            padding: 65px 35px;
+
+        }
+
+        .auth-intro {
+
+            padding: 20px;
+
+        }
+
+        .auth-kicker {
+
+            display: inline-block;
+
+            padding: 7px 15px;
+
+            margin-bottom: 22px;
+
+            border-radius: 30px;
+
+            background: var(--green-light);
+
+            color: var(--green);
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+        }
+
+        .auth-intro h1 {
+
+            font-size: clamp(32px, 4vw, 48px);
+
+            line-height: 1.6;
+
+            color: var(--text);
+
+        }
+
+        .auth-intro h1 span {
+
+            color: var(--green);
+
+        }
+
+        .auth-intro p {
+
+            margin-top: 17px;
+
+            max-width: 420px;
+
+            color: var(--muted);
+
+            font-size: 14px;
+
+            line-height: 2.2;
+
+        }
+
+        .auth-decoration {
+
+            margin-top: 28px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            color: var(--green);
+
+            font-size: 13px;
+
+        }
+
+        .auth-decoration span {
+
+            font-size: 27px;
+
+        }
+
+        .auth-card {
+
+            width: 100%;
+
+            max-width: 440px;
+
+            padding: 40px 35px;
+
+            background: white;
+
+            border: 1px solid var(--border);
+
+            border-radius: 22px;
+
+            box-shadow: 0 22px 65px rgba(48, 72, 50, 0.10);
+
+        }
+
+        .auth-card-icon {
+
+            width: 55px;
+
+            height: 55px;
+
+            display: grid;
+
+            place-items: center;
+
+            margin-bottom: 20px;
+
+            border-radius: 17px;
+
+            background: var(--green-light);
+
+            font-size: 27px;
+
+        }
+
+        .auth-card h2 {
+
+            font-size: 27px;
+
+            color: var(--green-dark);
+
+        }
+
+        .auth-subtitle {
+
+            margin: 8px 0 28px;
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+        }
+
+        .auth-form {
+
+            display: flex;
+
+            flex-direction: column;
+
+        }
+
+        .auth-form label {
+
+            margin: 14px 0 7px;
+
+            color: var(--text);
+
+            font-size: 13px;
+            font-weight: 600;
+
+        }
+
+        .auth-form input {
+
+            width: 100%;
+
+            min-height: 49px;
+
+            padding: 12px 15px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 10px;
+
+            outline: none;
+
+            background: #fcfcf9;
+
+            color: var(--text);
+
+            transition: border-color 0.2s, box-shadow 0.2s;
+
+        }
+
+        .auth-form input:focus {
+
+            border-color: var(--green);
+
+            box-shadow: 0 0 0 3px rgba(82, 107, 67, 0.10);
+
+        }
+
+        .auth-form input::placeholder {
+
+            color: #a2a69b;
+
+            font-size: 12px;
+
+        }
+
+        .auth-submit {
+
+            width: 100%;
+
+            min-height: 50px;
+
+            margin-top: 25px;
+
+            border: 0;
+
+            border-radius: 10px;
+
+            background: var(--green-dark);
+
+            color: white;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: background 0.2s, transform 0.2s;
+
+        }
+
+        .auth-submit:hover {
+
+            background: var(--green);
+
+            transform: translateY(-2px);
+
+        }
+
+        .auth-switch {
+
+            margin-top: 24px;
+
+            text-align: center;
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+        }
+
+        .auth-switch a {
+
+            color: var(--green);
+
+            font-weight: 700;
+
+        }
+
+        .auth-switch a:hover,
+
+        .auth-home:hover {
+
+            text-decoration: underline;
+
+        }
+
+        .auth-footer {
+
+            padding: 20px;
+
+            text-align: center;
+
+            color: var(--muted);
+
+            font-size: 11px;
+
+            border-top: 1px solid var(--border);
+
+        }
+
+        @media (max-width: 760px) {
+
+            .auth-header {
+
+                padding: 16px 5%;
+
+            }
+
+            .auth-layout {
+
+                grid-template-columns: 1fr;
+
+                gap: 25px;
+
+                padding: 35px 6%;
+
+            }
+
+            .auth-intro {
+
+                padding: 5px;
+
+                text-align: center;
+
+            }
+
+            .auth-intro h1 {
+
+                font-size: 32px;
+
+            }
+
+            .auth-intro p {
+
+                margin-inline: auto;
+
+            }
+
+            .auth-decoration {
+
+                justify-content: center;
+
+            }
+
+            .auth-card {
+
+                margin: 0 auto;
+
+                padding: 30px 23px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="auth-page">
+
+    <header class="auth-header">
+
+        <a href="index.html" class="auth-brand">
+
+            <span class="auth-logo" aria-hidden="true">🌿</span>
+
+            <span>
+
+                <strong>لا ترميها</strong>
+
+                <small>نحفظ النعمة ونصنع أثرًا</small>
+
+            </span>
+
+        </a>
+
+        <a href="index.html" class="auth-home">العودة للرئيسية ←</a>
+
+    </header>
+
+    <main class="auth-layout">
+
+        <section class="auth-intro">
+
+            <span class="auth-kicker">أهلًا بك في لا ترميها</span>
+
+            <h1>
+
+                كل نعمة لها قيمة،<br>
+
+                <span>وكل خطوة تصنع فرقًا.</span>
+
+            </h1>
+
+            <p>
+
+                سجلي دخولك وتابعي أطعمتك، ونظمي احتياجاتك،
+
+                واستفيدي من النعمة بطريقة أذكى وأجمل.
+
+            </p>
+
+            <div class="auth-decoration">
+
+                <span>✧</span>
+
+                <span>معًا نقلل الهدر ونحافظ على النعمة</span>
+
+            </div>
+
+        </section>
+
+        <section class="auth-card">
+
+            <div class="auth-card-icon" aria-hidden="true">🌱</div>
+
+            <h2>أهلًا بعودتك</h2>
+
+            <p class="auth-subtitle">سجلي دخولك للبدء من جديد</p>
+
+            <form class="auth-form" action="login.php" method="POST">
+
+                <label for="email">البريد الإلكتروني</label>
+
+                <input
+
+                    type="email"
+
+                    id="email"
+
+                    name="email"
+
+                    placeholder="أدخلي بريدك الإلكتروني"
+
+                    autocomplete="email"
+                    required
+
+                >
+
+                <label for="password">كلمة المرور</label>
+
+                <input
+
+                    type="password"
+
+                    id="password"
+
+                    name="password"
+
+                    placeholder="أدخلي كلمة المرور"
+
+                    autocomplete="current-password"
+
+                    required
+
+                >
+
+                <button class="auth-submit" type="submit">
+
+                    تسجيل الدخول ←
+
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+
+                ما عندك حساب؟
+
+                <a href="register.html">أنشئي حسابك الآن</a>
+
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer class="auth-footer">
+
+        لا ترميها © نحفظ النعمة ونصنع أثرًا 🌿
+
+    </footer>
+
+</div>
+
+</body>
+
+</html>

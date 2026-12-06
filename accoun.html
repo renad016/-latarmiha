@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>حسابي | لا ترميها</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        :root {
+
+            --green: #587b43;
+
+            --dark-green: #35552f;
+
+            --light-green: #edf3e8;
+
+            --cream: #faf9f5;
+
+            --orange: #e7a45b;
+
+            --text: #30382d;
+
+            --muted: #81877c;
+
+            --border: #e9e9e0;
+
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+
+            margin: 0;
+
+            background: var(--cream);
+
+            color: var(--text);
+
+            font-family: Tahoma, Arial, sans-serif;
+
+        }
+
+        button, input, select { font: inherit; }
+
+        a { text-decoration: none; color: inherit; }
+
+        .account-header {
+
+            background: white;
+
+            border-bottom: 1px solid var(--border);
+
+            padding: 17px 5%;
+
+        }
+
+        .header-inner {
+
+            max-width: 1200px;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            flex-wrap: wrap;
+
+        }
+
+        .brand {
+
+            color: var(--dark-green);
+
+            font-size: 25px;
+
+            font-weight: bold;
+
+        }
+
+        .brand small {
+
+            display: block;
+
+            font-size: 11px;
+
+            font-weight: normal;
+
+            color: var(--muted);
+
+            margin-top: 5px;
+
+        }
+
+        .nav-links {
+
+            display: flex;
+
+            gap: 21px;
+
+            flex-wrap: wrap;
+
+            align-items: center;
+
+            font-size: 13px;
+
+        }
+
+        .nav-links a { color: #62695c; }
+
+        .nav-links a:hover, .nav-links .active {
+
+            color: var(--green);
+
+            font-weight: bold;
+
+        }
+
+        .logout-btn {
+
+            border: 1px solid #e7c7bd;
+
+            background: #fff7f4;
+
+            color: #a35440;
+
+            border-radius: 10px;
+
+            padding: 10px 15px;
+
+            cursor: pointer;
+
+        }
+
+        .container {
+
+            max-width: 1200px;
+
+            margin: 32px auto;
+
+            padding: 0 22px 40px;
+
+        }
+
+        .welcome {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 20px;
+
+            flex-wrap: wrap;
+
+            margin-bottom: 26px;
+
+        }
+
+        .welcome h1 {
+
+            font-size: 28px;
+
+            margin: 0 0 10px;
+
+        }
+
+        .welcome p {
+
+            color: var(--muted);
+
+            margin: 0;
+
+            font-size: 14px;
+
+            line-height: 1.8;
+
+        }
+
+        .date-label {
+
+            background: white;
+
+            border: 1px solid var(--border);
+
+            padding: 12px 17px;
+
+            border-radius: 12px;
+
+            font-size: 13px;
+
+            color: var(--dark-green);
+
+        }
+
+        .section-title {
+
+            font-size: 19px;
+
+            margin: 0 0 17px;
+
+        }
+
+        .stats-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+
+            gap: 16px;
+
+            margin-bottom: 30px;
+
+        }
+
+        .stat-card {
+
+            background: white;
+
+            border: 1px solid var(--border);
+
+            border-radius: 17px;
+
+            padding: 21px;
+
+            min-height: 135px;
+
+        }
+
+        .stat-top {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+        }
+
+        .stat-icon {
+
+            width: 39px;
+
+            height: 39px;
+
+            border-radius: 12px;
+
+            display: grid;
+
+            place-items: center;
+
+            background: var(--light-green);
+
+            font-size: 20px;
+
+        }
+
+        .stat-number {
+
+            font-size: 30px;
+
+            font-weight: bold;
+
+            margin-top: 15px;
+
+            color: var(--dark-green);
+
+        }
+
+        .stat-note {
+
+            color: var(--muted);
+
+            font-size: 11px;
+
+            margin-top: 6px;
+
+        }
+
+        .main-grid {
+
+            display: grid;
+
+            grid-template-columns: 1.15fr 0.85fr;
+
+            gap: 20px;
+
+            align-items: start;
+
+        }
+
+        .panel {
+
+            background: white;
+
+            border: 1px solid var(--border);
+
+            border-radius: 18px;
+
+            padding: 23px;
+
+            margin-bottom: 20px;
+
+            min-width: 0;
+
+        }
+
+        .panel-heading {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 12px;
+
+            flex-wrap: wrap;
+
+            margin-bottom: 20px;
+
+        }
+
+        .panel-heading h2 {
+
+            margin: 0;
+
+            font-size: 18px;
+
+        }
+
+        .panel-heading p {
+
+            color: var(--muted);
+
+            font-size: 12px;
+
+            margin: 7px 0 0;
+
+        }
+
+        .primary-btn {
+
+            background: var(--green);
+
+            color: white;
+
+            border: 0;
+
+            border-radius: 10px;
+
+            padding: 11px 15px;
+
+            cursor: pointer;
+
+        }
+
+        .primary-btn:hover { background: var(--dark-green); }
+
+        .secondary-btn {
+
+            background: var(--light-green);
+
+            color: var(--dark-green);
+
+            border: 0;
+
+            border-radius: 9px;
+
+            padding: 9px 12px;
+
+            cursor: pointer;
+
+        }
+
+        .profile-row {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin-bottom: 22px;
+
+        }
+
+        .avatar {
+
+            width: 62px;
+
+            height: 62px;
+
+            border-radius: 18px;
+
+            background: var(--light-green);
+
+            color: var(--dark-green);
+
+            display: grid;
+
+            place-items: center;
+
+            font-size: 28px;
+
+        }
+
+        .profile-row h3 { margin: 0 0 7px; font-size: 17px; }
+
+        .profile-row p { margin: 0; color: var(--muted); font-size: 12px; }
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 15px;
+
+        }
+
+        .field { margin-bottom: 2px; }
+
+        .field label {
+
+            display: block;
+
+            font-size: 12px;
+
+            margin-bottom: 8px;
+
+            color: #60675b;
+
+        }
+
+        .field input, .field select {
+
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 10px;
+
+            background: #fdfdfb;
+
+            outline: none;
+
+        }
+
+        .field input:focus, .field select:focus {
+
+            border-color: var(--green);
+
+        }
+
+        .form-actions {
+
+            display: flex;
+
+            gap: 10px;
+
+            margin-top: 17px;
+
+            flex-wrap: wrap;
+
+        }
+
+        .message {
+
+            font-size: 12px;
+
+            color: var(--dark-green);
+
+            margin-top: 12px;
+
+            min-height: 17px;
+
+        }
+
+        .family-form {
+
+            display: none;
+
+            background: #f8faf5;
+
+            padding: 15px;
+
+            border-radius: 13px;
+
+            margin-bottom: 17px;
+
+        }
+
+        .family-list { display: grid; gap: 12px; }
+
+        .family-member {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 13px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 13px;
+
+        }
+
+        .member-info {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            min-width: 0;
+
+        }
+
+        .member-avatar {
+
+            width: 43px;
+
+            height: 43px;
+
+            border-radius: 13px;
+
+            background: #f8eddd;
+
+            display: grid;
+
+            place-items: center;
+
+            font-size: 21px;
+
+            flex-shrink: 0;
+
+        }
+
+        .member-info h3 { font-size: 14px; margin: 0 0 6px; }
+
+        .member-info p { font-size: 11px; color: var(--muted); margin: 0; }
+
+        .delete-btn {
+
+            border: 0;
+
+            background: #fff1ee;
+
+            color: #a54e3d;
+
+            padding: 8px 10px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            flex-shrink: 0;
+
+        }
+
+        .empty-state {
+
+            text-align: center;
+
+            padding: 25px 10px;
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 2;
+
+        }
+
+        .chart-legend {
+
+            display: flex;
+
+            gap: 14px;
+
+            flex-wrap: wrap;
+
+            margin: 13px 0 5px;
+
+            font-size: 11px;
+
+            color: var(--muted);
+
+        }
+
+        .legend-dot {
+
+            display: inline-block;
+
+            width: 9px;
+
+            height: 9px;
+
+            border-radius: 50%;
+
+            margin-left: 5px;
+
+        }
+
+        .chart-wrap {
+
+            width: 100%;
+
+            overflow: hidden;
+
+        }
+
+        canvas {
+
+            width: 100%;
+
+            display: block;
+
+        }
+
+        .category-list { display: grid; gap: 15px; }
+
+        .category-row {
+
+            display: grid;
+
+            grid-template-columns: 78px 1fr 28px;
+
+            gap: 10px;
+
+            align-items: center;
+
+            font-size: 12px;
+
+        }
+
+        .bar-track {
+
+            height: 9px;
+
+            border-radius: 10px;
+
+            background: #f0f1e9;
+
+            overflow: hidden;
+
+        }
+
+        .bar-fill {
+
+            height: 100%;
+
+            border-radius: 10px;
+
+            background: #7e9c68;
+
+            transition: width .3s;
+
+        }
+
+        .tips {
+
+            background: #edf3e8;
+
+            border-radius: 15px;
+
+            padding: 18px;
+
+            line-height: 1.9;
+
+            font-size: 13px;
+
+            color: var(--dark-green);
+
+        }
+
+        .tips strong { display: block; margin-bottom: 5px; }
+
+        .quick-links {
+
+            display: grid;
+
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+
+            gap: 12px;
+
+        }
+
+        .quick-link {
+
+            border: 1px solid var(--border);
+
+            background: #fff;
+
+            padding: 16px;
+
+            border-radius: 13px;
+
+            text-align: center;
+
+            font-size: 13px;
+
+            transition: .2s;
+
+        }
+
+        .quick-link:hover {
+
+            border-color: #b5c9a8;
+
+            transform: translateY(-2px);
+
+        }
+
+        .quick-link span {
+
+            display: block;
+
+            font-size: 23px;
+
+            margin-bottom: 8px;
+
+        }
+
+        .footer {
+
+            text-align: center;
+
+            color: var(--muted);
+
+            font-size: 11px;
+
+            padding: 15px;
+
+        }
+
+        @media (max-width: 850px) {
+
+            .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+            .main-grid { grid-template-columns: 1fr; }
+
+        }
+
+        @media (max-width: 560px) {
+
+            .container { padding: 0 14px 25px; margin-top: 24px; }
+
+            .welcome h1 { font-size: 23px; }
+
+            .nav-links { gap: 13px; }
+
+            .nav-links a { font-size: 12px; }
+
+            .form-grid { grid-template-columns: 1fr; }
+
+            .panel { padding: 17px; }
+
+            .quick-links { grid-template-columns: 1fr; }
+
+            .stat-card { padding: 15px; }
+
+            .stat-number { font-size: 25px; }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header class="account-header">
+
+    <div class="header-inner">
+
+        <a class="brand" href="index.html">
+
+            لا ترميها 🌱
+
+            <small>نحافظ على النعمة ونقلل هدر الطعام</small>
+
+        </a>
+
+        <nav class="nav-links">
+
+            <a href="index.html">الرئيسية</a>
+
+            <a href="products-page.html">منتجاتي</a>
+
+            <a href="recipes.php">الوصفات</a>
+
+            <a href="shopping.php">قائمة التسوق</a>
+
+            <a href="donations.php">التبرعات</a>
+
+            <a class="active" href="account.html">حسابي</a>
+
+        </nav>
+
+        <button class="logout-btn" id="logoutBtn">تسجيل الخروج ↗</button>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+
+        <div>
+
+            <h1>حسابي 🌿</h1>
+
+            <p>كل شيء عن حسابك وعائلتك، ومتابعة جهودكم في تقليل هدر الطعام.</p>
+
+        </div>
+
+        <div class="date-label" id="todayDate">📅 أهلاً بكِ في لا ترميها</div>
+
+    </section>
+
+    <h2 class="section-title">ملخص مطبخك</h2>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span>إجمالي المنتجات</span>
+
+                <div class="stat-icon">🧺</div>
+
+            </div>
+
+            <div class="stat-number" id="totalProducts">0</div>
+
+            <div class="stat-note">منتج مسجل في مطبخك</div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span>منتجات قريبة الانتهاء</span>
+
+                <div class="stat-icon">⏳</div>
+
+            </div>
+
+            <div class="stat-number" id="expiringProducts">0</div>
+
+            <div class="stat-note">تنتهي خلال 30 يومًا</div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span>أفراد العائلة</span>
+
+                <div class="stat-icon">👨‍👩‍👧‍👦</div>
+
+            </div>
+
+            <div class="stat-number" id="familyCount">0</div>
+
+            <div class="stat-note">أفراد مضافون للحساب</div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span>قائمة التسوق</span>
+
+                <div class="stat-icon">🛒</div>
+
+            </div>
+
+            <div class="stat-number" id="shoppingCount">0</div>
+
+            <div class="stat-note">أغراض لم يتم شراؤها</div>
+
+        </div>
+
+    </section>
+
+    <section class="main-grid">
+
+        <div>
+
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <h2>بيانات حسابي 👤</h2>
+
+                        <p>استعرضي بياناتك وعدّليها في أي وقت.</p>
+
+                    </div>
+
+                    <button class="secondary-btn" id="editProfileBtn">تعديل البيانات</button>
+
+                </div>
+
+                <div class="profile-row">
+
+                    <div class="avatar">👩🏻</div>
+
+                    <div>
+
+                        <h3 id="profileDisplayName">مستخدمتنا العزيزة</h3>
+
+                        <p>عضوة في مجتمع لا ترميها 🌱</p>
+
+                    </div>
+
+                </div>
+
+                <form id="profileForm">
+
+                    <div class="form-grid">
+
+                        <div class="field">
+
+                            <label for="fullName">الاسم الكامل</label>
+
+                            <input id="fullName" name="fullName" placeholder="اكتبي اسمك" required disabled>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="email">البريد الإلكتروني</label>
+
+                            <input id="email" name="email" type="email" placeholder="name@example.com" disabled>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="phone">رقم الجوال</label>
+
+                            <input id="phone" name="phone" type="tel" placeholder="05xxxxxxxx" disabled>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="householdSize">عدد أفراد الأسرة</label>
+
+                            <select id="householdSize" name="householdSize" disabled>
+
+                                <option value="1">فرد واحد</option>
+
+                                <option value="2">فردان</option>
+
+                                <option value="3">3 أفراد</option>
+
+                                <option value="4">4 أفراد</option>
+
+                                <option value="5">5 أفراد</option>
+
+                                <option value="6">6 أفراد</option>
+
+                                <option value="7">7 أفراد أو أكثر</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions" id="profileActions" style="display:none">
+
+                        <button class="primary-btn" type="submit">حفظ التعديلات</button>
+
+                        <button class="secondary-btn" type="button" id="cancelEditBtn">إلغاء</button>
+
+                    </div>
+
+                    <div class="message" id="profileMessage" role="status"></div>
+
+                </form>
+
+            </section>
+
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <h2>عائلتي 👨‍👩‍👧‍👦</h2>
+
+                        <p>أضيفي أفراد أسرتك لمتابعة تنظيم الطعام معًا.</p>
+
+                    </div>
+
+                    <button class="primary-btn" id="showFamilyFormBtn">+ إضافة فرد</button>
+
+                </div>
+
+                <form class="family-form" id="familyForm">
+
+                    <div class="form-grid">
+
+                        <div class="field">
+
+                            <label for="memberName">اسم فرد العائلة</label>
+
+                            <input id="memberName" placeholder="مثال: سارة" required>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="memberRelation">صلة القرابة</label>
+
+                            <select id="memberRelation" required>
+
+                                <option value="">اختاري صلة القرابة</option>
+
+                                <option>الأم</option>
+
+                                <option>الأب</option>
+
+                                <option>الأخت</option>
+
+                                <option>الأخ</option>
+
+                                <option>الابنة</option>
+
+                                <option>الابن</option>
+
+                                <option>الزوج</option>
+
+                                <option>الزوجة</option>
+
+                                <option>أخرى</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="primary-btn">حفظ الفرد</button>
+
+                        <button type="button" class="secondary-btn" id="cancelFamilyBtn">إلغاء</button>
+
+                    </div>
+
+                </form>
+
+                <div class="family-list" id="familyList"></div>
+
+                <div class="message" id="familyMessage" role="status"></div>
+
+            </section>
+
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <h2>توزيع المنتجات 🥬</h2>
+
+                        <p>عدد المنتجات المسجلة حسب الفئة.</p>
+
+                    </div>
+
+                </div>
+
+                <div class="category-list" id="categoryChart"></div>
+
+            </section>
+
+        </div>
+
+        <div>
+
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <h2>إحصائيات مطبخي 📊</h2>
+
+                        <p>نظرة سريعة على وضع المنتجات.</p>
+
+                    </div>
+
+                </div>
+
+                <div class="chart-wrap">
+
+                    <canvas id="productChart" height="210"></canvas>
+
+                </div>
+
+                <div class="chart-legend">
+
+                    <span><i class="legend-dot" style="background:#7e9c68"></i>صالحة</span>
+
+                    <span><i class="legend-dot" style="background:#e7a45b"></i>قريبة الانتهاء</span>
+
+                    <span><i class="legend-dot" style="background:#c96e5b"></i>منتهية</span>
+
+                </div>
+
+            </section>
+
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <h2>إنجازاتنا 🌟</h2>
+
+                        <p>كل خطوة صغيرة تصنع فرقًا.</p>
+
+                    </div>
+
+                </div>
+
+                <div class="chart-wrap">
+
+                    <canvas id="progressChart" height="185"></canvas>
+
+                </div>
+
+                <div class="tips" style="margin-top:15px">
+
+                    <strong>💚 نصيحة اليوم</strong>
+
+                    <span id="dailyTip">رتبي المنتجات حسب تاريخ الانتهاء، واستخدمي الأقدم أولًا لتقليل الهدر.</span>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-heading">
+
+            <div>
+
+                <h2>اختصارات سريعة ✨</h2>
+
+                <p>انتقلي إلى القسم الذي تحتاجينه.</p>
+
+            </div>
+
+        </div>
+
+        <div class="quick-links">
+
+            <a class="quick-link" href="products-page.html">
+
+                <span>🧺</span>إدارة المنتجات
+
+            </a>
+
+            <a class="quick-link" href="recipes.php">
+
+                <span>🍲</span>اكتشفي وصفة
+
+            </a>
+
+            <a class="quick-link" href="shopping.php">
+
+                <span>🛒</span>قائمة التسوق
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <div class="footer">
+
+        لا ترميها 🌱 — نحافظ على النعمة ونقلل هدر الطعام
+
+    </div>
+
+</main>
+
+<script>
+
+    const PRODUCTS_KEY = "latarmihaProducts";
+
+    const FAMILY_KEY = "latarmihaFamily";
+
+    const PROFILE_KEY = "latarmihaProfile";
+
+    const SHOPPING_KEY = "latarmihaShoppingList";
+
+    const $ = (id) => document.getElementById(id);
+
+    function readStorage(key, fallback) {
+
+        try {
+
+            const value = JSON.parse(localStorage.getItem(key));
+
+            return value ?? fallback;
+
+        } catch (error) {
+
+            return fallback;
+
+        }
+
+    }
+
+    function saveStorage(key, value) {
+
+        localStorage.setItem(key, JSON.stringify(value));
+
+    }
+
+    function getProducts() {
+
+        const products = readStorage(PRODUCTS_KEY, []);
+
+        return Array.isArray(products) ? products : [];
+
+    }
+
+    function getProductName(product) {
+
+        return product.name || product.productName || product.title || "منتج";
+
+    }
+
+    function getExpiryDate(product) {
+
+        return product.expiryDate || product.expiry || product.expirationDate || "";
+
+    }
+
+    function getCategory(product) {
+
+        return product.category || "أخرى";
+
+    }
+
+    function getShoppingItems() {
+
+        const items = readStorage(SHOPPING_KEY, []);
+
+        return Array.isArray(items) ? items : [];
+
+    }
+
+    function isBought(item) {
+
+        return item.bought === true || item.completed === true ||
+
+               item.purchased === true || item.done === true;
+
+    }
+
+    function getProductStatus(product) {
+
+        const expiry = getExpiryDate(product);
+
+        if (!expiry) return "valid";
+
+        const date = new Date(expiry + "T00:00:00");
+
+        if (Number.isNaN(date.getTime())) return "valid";
+
+        const today = new Date();
+
+        today.setHours(0, 0, 0, 0);
+
+        const days = Math.ceil((date - today) / 86400000);
+
+        if (days < 0) return "expired";
+
+        if (days <= 30) return "expiring";
+
+        return "valid";
+
+    }
+
+    function loadProfile() {
+
+        const profile = readStorage(PROFILE_KEY, {});
+
+        $("fullName").value = profile.name || profile.fullName || "";
+
+        $("email").value = profile.email || "";
+
+        $("phone").value = profile.phone || "";
+
+        $("householdSize").value = String(profile.householdSize || "1");
+
+        updateProfileDisplay();
+
+    }
+
+    function updateProfileDisplay() {
+
+        const name = $("fullName").value.trim();
+
+        $("profileDisplayName").textContent = name || "مستخدمتنا العزيزة";
+
+    }
+
+    function setProfileEditing(editing) {
+
+        ["fullName", "email", "phone", "householdSize"].forEach(id => {
+
+            $(id).disabled = !editing;
+
+        });
+
+        $("profileActions").style.display = editing ? "flex" : "none";
+
+        $("editProfileBtn").style.display = editing ? "none" : "inline-block";
+
+        $("profileMessage").textContent = "";
+
+    }
+
+    $("editProfileBtn").addEventListener("click", () => {
+
+        setProfileEditing(true);
+
+    });
+
+    $("cancelEditBtn").addEventListener("click", () => {
+
+        loadProfile();
+
+        setProfileEditing(false);
+
+    });
+
+    $("profileForm").addEventListener("submit", (event) => {
+
+        event.preventDefault();
+
+        const profile = {
+
+            name: $("fullName").value.trim(),
+
+            email: $("email").value.trim(),
+
+            phone: $("phone").value.trim(),
+
+            householdSize: $("householdSize").value
+
+        };
+
+        saveStorage(PROFILE_KEY, profile);
+
+        updateProfileDisplay();
+
+        setProfileEditing(false);
+
+        $("profileMessage").textContent = "تم حفظ بيانات حسابك بنجاح 🌱";
+
+    });
+
+    function getFamily() {
+
+        const family = readStorage(FAMILY_KEY, []);
+
+        return Array.isArray(family) ? family : [];
+
+    }
+
+    function renderFamily() {
+
+        const family = getFamily();
+
+        $("familyCount").textContent = family.length;
+
+        const list = $("familyList");
+
+        if (!family.length) {
+
+            list.innerHTML = '<div class="empty-state">👨‍👩‍👧‍👦<br>ما أضفتي أفراد لعائلتك إلى الآن.<br>اضغطي «إضافة فرد» للبدء.</div>';
+
+            return;
+
+        }
+
+        list.replaceChildren();
+
+        family.forEach(member => {
+
+            const row = document.createElement("div");
+
+            row.className = "family-member";
+
+            const info = document.createElement("div");
+
+            info.className = "member-info";
+
+            const avatar = document.createElement("div");
+
+            avatar.className = "member-avatar";
+
+            avatar.textContent = "👤";
+
+            const details = document.createElement("div");
+
+            const name = document.createElement("h3");
+
+            name.textContent = member.name;
+
+            const relation = document.createElement("p");
+
+            relation.textContent = member.relation;
+
+            details.append(name, relation);
+
+            info.append(avatar, details);
+
+            const remove = document.createElement("button");
+
+            remove.className = "delete-btn";
+
+            remove.type = "button";
+
+            remove.textContent = "حذف";
+
+            remove.addEventListener("click", () => {
+
+                if (!confirm("متأكدة تبغين حذف هذا الفرد؟")) return;
+
+                saveStorage(FAMILY_KEY, getFamily().filter(item => item.id !== member.id));
+
+                renderFamily();
+
+                $("familyMessage").textContent = "تم حذف الفرد.";
+
+            });
+
+            row.append(info, remove);
+
+            list.append(row);
+
+        });
+
+    }
+
+    $("showFamilyFormBtn").addEventListener("click", () => {
+
+        $("familyForm").style.display = "block";
+
+        $("memberName").focus();
+
+    });
+
+    $("cancelFamilyBtn").addEventListener("click", () => {
+
+        $("familyForm").reset();
+
+        $("familyForm").style.display = "none";
+
+    });
+
+    $("familyForm").addEventListener("submit", (event) => {
+
+        event.preventDefault();
+
+        const name = $("memberName").value.trim();
+
+        const relation = $("memberRelation").value;
+
+        if (!name || !relation) return;
+
+        const family = getFamily();
+
+        family.push({
+
+            id: Date.now().toString(),
+
+            name,
+
+            relation
+
+        });
+
+        saveStorage(FAMILY_KEY, family);
+
+        $("familyForm").reset();
+
+        $("familyForm").style.display = "none";
+
+        $("familyMessage").textContent = "تمت إضافة فرد العائلة بنجاح 💚";
+
+        renderFamily();
+
+    });
+
+    function renderCategoryChart(products) {
+
+        const counts = {};
+
+        products.forEach(product => {
+
+            const category = getCategory(product);
+
+            counts[category] = (counts[category] || 0) + 1;
+
+        });
+
+        const container = $("categoryChart");
+
+        container.replaceChildren();
+
+        const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+
+        if (!entries.length) {
+
+            container.innerHTML = '<div class="empty-state">أضيفي منتجاتك عشان يظهر توزيعها هنا 🥬</div>';
+
+            return;
+
+        }
+
+        const max = Math.max(...entries.map(entry => entry[1]), 1);
+
+        entries.forEach(([category, count]) => {
+
+            const row = document.createElement("div");
+
+            row.className = "category-row";
+
+            const label = document.createElement("span");
+
+            label.textContent = category;
+
+            const track = document.createElement("div");
+
+            track.className = "bar-track";
+
+            const fill = document.createElement("div");
+
+            fill.className = "bar-fill";
+
+            fill.style.width = (count / max * 100) + "%";
+
+            track.append(fill);
+
+            const number = document.createElement("strong");
+
+            number.textContent = count;
+
+            row.append(label, track, number);
+
+            container.append(row);
+
+        });
+
+    }
+
+    function drawProductChart(products) {
+
+        const canvas = $("productChart");
+
+        const ctx = canvas.getContext("2d");
+
+        const rect = canvas.getBoundingClientRect();
+
+        const width = Math.max(rect.width, 250);
+
+        const height = 210;
+
+        const ratio = window.devicePixelRatio || 1;
+
+        canvas.width = width * ratio;
+
+        canvas.height = height * ratio;
+
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        ctx.clearRect(0, 0, width, height);
+
+        const values = [
+
+            products.filter(p => getProductStatus(p) === "valid").length,
+
+            products.filter(p => getProductStatus(p) === "expiring").length,
+
+            products.filter(p => getProductStatus(p) === "expired").length
+
+        ];
+
+        const colors = ["#7e9c68", "#e7a45b", "#c96e5b"];
+
+        const labels = ["صالحة", "قريبة الانتهاء", "منتهية"];
+
+        const max = Math.max(...values, 1);
+
+        const padding = 15;
+
+        const chartWidth = width - padding * 2;
+
+        const barHeight = 24;
+
+        const gap = 34;
+
+        values.forEach((value, i) => {
+
+            const y = 22 + i * (barHeight + gap);
+
+            ctx.fillStyle = "#73796f";
+
+            ctx.font = "12px Tahoma, Arial";
+
+            ctx.textAlign = "right";
+
+            ctx.fillText(labels[i], width - padding, y - 6);
+
+            ctx.fillStyle = "#f0f1e9";
+
+            ctx.fillRect(padding, y, chartWidth, barHeight);
+
+            const barWidth = value === 0 ? 0 : Math.max(5, (value / max) * chartWidth);
+
+            ctx.fillStyle = colors[i];
+
+            ctx.fillRect(padding, y, barWidth, barHeight);
+
+            ctx.fillStyle = "#30382d";
+
+            ctx.textAlign = "left";
+
+            ctx.font = "bold 12px Tahoma, Arial";
+
+            ctx.fillText(String(value), padding + chartWidth - 2, y - 6);
+
+        });
+
+    }
+
+    function drawProgressChart() {
+
+        const canvas = $("progressChart");
+
+        const ctx = canvas.getContext("2d");
+
+        const rect = canvas.getBoundingClientRect();
+
+        const width = Math.max(rect.width, 250);
+
+        const height = 185;
+
+        const ratio = window.devicePixelRatio || 1;
+
+        canvas.width = width * ratio;
+
+        canvas.height = height * ratio;
+
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        ctx.clearRect(0, 0, width, height);
+
+        const products = getProducts();
+
+        const saved = products.filter(p => getProductStatus(p) === "valid").length;
+
+        const near = products.filter(p => getProductStatus(p) === "expiring").length;
+
+        const total = products.length;
+
+        const progress = total ? Math.round(saved / total * 100) : 0;
+
+        const centerX = width / 2;
+
+        const centerY = 78;
+
+        const radius = 52;
+
+        ctx.beginPath();
+
+        ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+
+        ctx.strokeStyle = "#edf0e7";
+
+        ctx.lineWidth = 13;
+
+        ctx.stroke();
+
+        if (total) {
+
+            ctx.beginPath();
+
+            ctx.arc(centerX, centerY, radius, -Math.PI / 2,
+
+                -Math.PI / 2 + Math.PI * 2 * progress / 100);
+
+            ctx.strokeStyle = "#7e9c68";
+
+            ctx.lineWidth = 13;
+
+            ctx.lineCap = "round";
+
+            ctx.stroke();
+
+        }
+
+        ctx.fillStyle = "#35552f";
+
+        ctx.font = "bold 23px Tahoma, Arial";
+
+        ctx.textAlign = "center";
+
+        ctx.fillText(progress + "%", centerX, centerY + 7);
+
+        ctx.fillStyle = "#73796f";
+
+        ctx.font = "12px Tahoma, Arial";
+
+        ctx.fillText("منتجات غير منتهية", centerX, 157);
+
+        $("dailyTip").textContent = near
+
+            ? "عندك " + near + " منتج قريب من الانتهاء. حاولي تستخدمينه في وصفة اليوم 💚"
+
+            : "رتبي المنتجات حسب تاريخ الانتهاء، واستخدمي الأقدم أولًا لتقليل الهدر.";
+
+    }
+
+    function updateDashboard() {
+
+        const products = getProducts();
+
+        const shopping = getShoppingItems();
+
+        $("totalProducts").textContent = products.length;
+
+        $("expiringProducts").textContent =
+
+            products.filter(p => getProductStatus(p) === "expiring").length;
+
+        $("shoppingCount").textContent =
+
+            shopping.filter(item => !isBought(item)).length;
+
+        renderFamily();
+
+        renderCategoryChart(products);
+
+        drawProductChart(products);
+
+        drawProgressChart();
+
+    }
+
+    $("todayDate").textContent = "📅 " + new Intl.DateTimeFormat("ar-SA", {
+
+        year: "numeric",
+
+        month: "long",
+
+        day: "numeric"
+
+    }).format(new Date());
+
+    $("logoutBtn").addEventListener("click", () => {
+
+        if (confirm("تبغين ترجعين لصفحة تسجيل الدخول؟")) {
+
+            window.location.href = "login.html";
+
+        }
+
+    });
+
+    loadProfile();
+
+    setProfileEditing(false);
+
+    updateDashboard();
+
+    window.addEventListener("resize", () => {
+
+        drawProductChart(getProducts());
+
+        drawProgressChart();
+
+    });
+
+    window.addEventListener("storage", (event) => {
+
+        if ([PRODUCTS_KEY, FAMILY_KEY, SHOPPING_KEY].includes(event.key)) {
+
+            updateDashboard();
+
+        }
+
+    });
+
+</script>
+
+</body>
+
+</html>
